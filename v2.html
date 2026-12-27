@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>گل یا پوچ</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #e8eee8;
+        font-family: Tahoma, sans-serif;
+      }
+
+      .game {
+        width: min(440px, 92%);
+        padding: 28px;
+        background: #173c32;
+        color: white;
+        border-radius: 28px;
+        box-shadow: 0 20px 50px #173c3230;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: 32px;
+        margin: 12px 0;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        color: #b6cfc2;
+      }
+
+      .stats {
+        display: flex;
+        gap: 12px;
+        margin: 25px 0;
+      }
+
+      .stats div {
+        flex: 1;
+        background: #285447;
+        border-radius: 16px;
+        padding: 15px;
+        color: #c1d9cc;
+        font-size: 13px;
+      }
+
+      .stats span {
+        display: block;
+        font-size: 28px;
+        font-weight: bold;
+        color: white;
+        margin-top: 6px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      button {
+        aspect-ratio: 1;
+        border: none;
+        border-radius: 18px;
+        background: #f5f2e8;
+        font-size: 40px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        transform: translateY(-4px);
+        background: #ddeddf;
+      }
+
+      #message {
+        background: #285447;
+        border-radius: 12px;
+        margin: 20px 0 0;
+        padding: 14px;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="game">
+      <p class="subtitle">بازی حدس و شانس</p>
+      <h1>گل یا پوچ 🌱</h1>
+      <p class="subtitle">گل توی کدوم دسته؟</p>
+
+      <div class="stats">
+        <div>امتیاز <span id="score">0</span></div>
+        <div>زمان <span id="timer">0</span></div>
+      </div>
+
+      <div class="cards">
+        <button onclick="check(0)">✊</button>
+        <button onclick="check(1)">✊</button>
+        <button onclick="check(2)">✊</button>
+        <button onclick="check(3)">✊</button>
+        <button onclick="check(4)">✊</button>
+        <button onclick="check(5)">✊</button>
+      </div>
+
+      <p id="message">یکی از دست‌ها رو انتخاب کن!</p>
+    </main>
+
+    <script>
+      const buttons = document.querySelectorAll('button');
+      const scoreText = document.getElementById('score');
+      const timerText = document.getElementById('timer');
+      const message = document.getElementById('message');
+
+      let score = 0;
+      let time = 0;
+      let canPlay = true;
+
+      function getRandom() {
+        return Math.floor(Math.random() * 6);
+      }
+
+      let flower = getRandom();
+
+      function check(index) {
+        if (canPlay === false) return;
+
+        canPlay = false;
+
+        if (index === flower) {
+          score++;
+          scoreText.innerText = score;
+          message.innerText = 'آفرین! گل رو پیدا کردی.';
+        } else {
+          buttons[index].style.backgroundColor = '#fecaca';
+          message.innerText = 'پوچ بود! دوباره تلاش کن.';
+        }
+
+        buttons[flower].innerText = '🌸';
+        buttons[flower].style.backgroundColor = '#86efac';
+        setTimeout(reset, 1500);
+      }
+
+      function reset() {
+        buttons.forEach((button) => {
+          button.innerText = '✊';
+          button.style.backgroundColor = '';
+        });
+
+        flower = getRandom();
+        message.innerText = 'یکی از دست‌ها رو انتخاب کن!';
+        canPlay = true;
+      }
+
+      setInterval(() => {
+        time++;
+        timerText.innerText = time;
+      }, 1000);
+    </script>
+  </body>
+</html>

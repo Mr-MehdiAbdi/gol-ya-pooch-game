@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>گل یا پوچ</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+
+  <body>
+    <main class="game">
+      <header class="top">
+        <span class="brand">✿ بازی‌های کوچک</span>
+        <button id="restart" class="reset">↻ شروع دوباره</button>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow">01 / GUESS THE FLOWER</p>
+        <h1>گل یا <span>پوچ؟</span></h1>
+        <p>گل در یکی از شش دست پنهان شده. پیداش کن!</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <span>زمان</span>
+          <strong id="time">00:00</strong>
+          <small>دقیقه : ثانیه</small>
+        </div>
+        <div class="stat">
+          <span>امتیاز</span>
+          <strong><span id="score">۰</span> <small>/ ۵</small></strong>
+          <div class="progress"><div id="progress"></div></div>
+        </div>
+        <div class="stat">
+          <span>راند</span>
+          <strong id="round">۱</strong>
+          <small>یک انتخاب در هر راند</small>
+        </div>
+      </section>
+
+      <section class="board">
+        <div class="heading">
+          <h2>گل کجاست؟</h2>
+          <span class="badge" id="status">آماده‌ به بازی</span>
+        </div>
+
+        <div class="hands">
+          <button class="hand" disabled data-number="1">
+            <span class="icon">✊</span><span class="number">دست ۱</span>
+          </button>
+          <button class="hand" disabled data-number="2">
+            <span class="icon">✊</span><span class="number">دست ۲</span>
+          </button>
+          <button class="hand" disabled data-number="3">
+            <span class="icon">✊</span><span class="number">دست ۳</span>
+          </button>
+          <button class="hand" disabled data-number="4">
+            <span class="icon">✊</span><span class="number">دست ۴</span>
+          </button>
+          <button class="hand" disabled data-number="5">
+            <span class="icon">✊</span><span class="number">دست ۵</span>
+          </button>
+          <button class="hand" disabled data-number="6">
+            <span class="icon">✊</span><span class="number">دست ۶</span>
+          </button>
+        </div>
+
+        <p id="result" class="result" aria-live="polite">شروع کن و یک دست را انتخاب کن.</p>
+        <button id="next" class="primary">شروع بازی ←</button>
+      </section>
+
+      <footer>۵ گل پیدا کن تا برنده شوی · با هر حدس، جای گل مشخص می‌شود.</footer>
+    </main>
+
+    <script src="./index.js" />
+  </body>
+</html>
